@@ -1,32 +1,55 @@
-# IAM
+# IAM - Laboratório de Estudos AWS
 
-Laboratório de estudos AWS IAM — usuários, grupos e permissões
+Laboratório prático de estudos sobre **AWS Identity and Access Management (IAM)** — criação de usuários, grupos e permissões.
 
-## Objetivo
-Criar um laboratório para estudar e praticar o uso do AWS IAM (Identity and Access Management), incluindo:
-- Criação de usuários
-- Organização de usuários em grupos
-- Atribuição de permissões
-- Políticas personalizadas
+## Estrutura deste repositório
+- `README.md` (este arquivo)
+- `policies/`
+  - `s3-readonly.json`
+  - `ec2-readonly.json`
+  - `ec2-admin-start-stop.json`
+- `cli/`
+  - `commands.sh` (comandos AWS CLI usados no laboratório)
 
-## Ferramentas necessárias
-- Conta AWS (Free Tier ou paga)
-- Navegador de internet
-- Git e GitHub para controle de versão
+---
 
-## Passos de estudo
-1. Criar usuários no AWS IAM
-2. Criar grupos e associar usuários
-3. Criar e aplicar políticas
-4. Testar permissões
-5. Documentar cada etapa no GitHub
+## Guia passo a passo (console) — tarefas do laboratório
 
-## Estrutura de arquivos
-- `README.md`: Descrição do projeto e passos
-- `/docs`: Tutoriais e capturas de tela
-- `/scripts`: Scripts relacionados (se houver)
+### Tarefa 1 — Criar política de senha
+1. Console AWS → pesquise **IAM** → **Account settings**.  
+2. Clique **Change password policy** e configure:
+   - Minimum password length: **10**
+   - Marque: require uppercase, lowercase, numbers, symbols
+   - Enable password expiration: **90 dias**
+   - Prevent password reuse: **5**
+3. Salve.
+
+### Tarefa 2 — Explorar usuários e grupos
+1. IAM → **Users**: veja `user-1`, `user-2`, `user-3`.  
+2. IAM → **User groups**: veja `S3-Support`, `EC2-Support`, `EC2-Admin`.  
+3. Abra cada grupo e veja as policies anexadas (Managed vs Inline).
+
+### Tarefa 3 — Adicionar usuários aos grupos
+1. IAM → **User groups** → selecione (`S3-Support`) → **Users** → **Add users** → marque `user-1` → Add Users.  
+2. Faça o mesmo para `user-2` → `EC2-Support` e `user-3` → `EC2-Admin`.
+
+### Tarefa 4 — Testar permissões (janela anônima)
+1. IAM Dashboard → copie o **IAM Sign-in URL**.
+2. Abra janela anônima e faça login como `user-1` / `Lab-Password1` → teste S3 (deve conseguir ver buckets) → teste EC2 (deve dar **not authorized**).
+3. Repita com `user-2` e `user-3` conforme o cenário descrito no laboratório.
+
+---
+
+## Como usar os arquivos `policies/*.json`
+- No Console AWS → IAM → **Policies** → **Create policy** → aba **JSON** → cole o JSON do arquivo → **Review policy** → **Create policy**.
+- Depois: IAM → **User groups** → abra um grupo → **Attach policies** → selecione a policy criada.
+
+---
 
 ## Autor
-- Ivson Mendonça
+Ivson Mendonça  
+Data: 2025-08-12
+
+
 
 
